@@ -4,7 +4,7 @@ import PadDialCore
 
 struct SettingsView: View {
     @ObservedObject var model: AppModel
-    @State private var selectedEdge: Edge = .right
+    @State private var selectedEdge: PadDialCore.Edge = .right
     private let teal = Color(red: 0.15, green: 0.72, blue: 0.75)
     var body: some View {
         VStack(spacing: 0) {
@@ -52,7 +52,7 @@ struct SettingsView: View {
             PadDiagram(selected: $selectedEdge, width: model.config.safeWidth)
                 .frame(height: 144)
             Picker("Edge", selection: $selectedEdge) {
-                ForEach(Edge.allCases) { edge in Text(edge.title).tag(edge) }
+                ForEach(PadDialCore.Edge.allCases) { edge in Text(edge.title).tag(edge) }
             }
             .pickerStyle(.segmented).labelsHidden()
             ForEach(selectedEdge.slots) { slot in
@@ -111,7 +111,7 @@ struct SettingsView: View {
             Toggle("Reverse vertical direction", isOn: $model.config.reverseY).toggleStyle(.switch).controlSize(.small)
         }
         .padding(12)
-        .background(.primary.opacity(0.035), in: RoundedRectangle(cornerRadius: 12))
+        .background(Color.primary.opacity(0.035), in: RoundedRectangle(cornerRadius: 12))
     }
     private func slider(label: String, value: Binding<Double>, range: ClosedRange<Double>, display: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
@@ -165,7 +165,7 @@ struct SettingsView: View {
 }
 
 private struct PadDiagram: View {
-    @Binding var selected: Edge
+    @Binding var selected: PadDialCore.Edge
     let width: Double
     private let color = Color(red: 0.15, green: 0.72, blue: 0.75)
     var body: some View {
@@ -197,7 +197,7 @@ private struct PadDiagram: View {
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
     }
-    private func edgeButton(_ edge: Edge, symbol: String) -> some View {
+    private func edgeButton(_ edge: PadDialCore.Edge, symbol: String) -> some View {
         Button { selected = edge } label: {
             RoundedRectangle(cornerRadius: 7)
                 .fill(selected == edge ? color.opacity(0.28) : Color.primary.opacity(0.065))
